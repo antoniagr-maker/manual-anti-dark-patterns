@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body data-theme="neutral">
   <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -162,17 +162,20 @@
     </main>
   </div>
 
-  <!-- Modal Lightbox para ampliar imágenes reales de interfaces y recortes -->
+  <!-- Modal Lightbox a pantalla completa con zoom (pellizco o doble toque) -->
   <dialog class="lightbox" id="image-lightbox" aria-label="Vista ampliada de la imagen">
     <div class="lightbox__content">
       <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Cerrar vista ampliada">
-        ✕
+        ×
       </button>
-      <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+      <div class="lightbox__stage" id="lightbox-stage">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="" draggable="false" />
+      </div>
       <p class="lightbox__caption" id="lightbox-caption"></p>
+      <p class="lightbox__hint" id="lightbox-hint">Pellizca o toca dos veces para hacer zoom</p>
     </div>
   </dialog>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
