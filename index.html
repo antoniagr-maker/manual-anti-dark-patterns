@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual anti-darkpatterns</title>
+  <meta
+    name="description"
+    content="Manual interactivo anti-dark patterns: análisis de patrones oscuros y éticos (Bright, Fair, Calm y Consentful) a través de 10 capas gráficas y 4 lentes de análisis."
+  />
+
+  <!-- Fallbacks editoriales desde Google Fonts si Katha Latín o Acumin Pro no están instaladas localmente -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=12" />
+</head>
+<body data-theme="neutral">
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Header superior fijo con línea divisoria inferior -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <div class="site-header__left">
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="sidebar-toc"
+          aria-label="Abrir tabla de contenido"
+        >
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+          <span class="menu-toggle__bar"></span>
+        </button>
+
+        <a class="site-title" href="#intro">Manual Anti-Dark Patterns</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Overlay móvil para el drawer lateral -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <!-- Contenedor maestro (máx 1440px) -->
+  <div class="app-shell">
+    <!-- Menú lateral izquierdo fijo: Tabla de contenido -->
+    <aside class="sidebar" id="sidebar-toc" aria-label="Tabla de contenido">
+      <div class="sidebar__inner">
+        <p class="sidebar__label">Tabla de contenido</p>
+
+        <nav class="toc" id="toc-nav">
+          <ul class="toc__list">
+            <li class="toc__item">
+              <a class="toc__link" href="#intro" data-route="intro">Intro</a>
+              <ul class="toc__sublist toc__sublist--intro" aria-label="Secciones de la introducción">
+                <li class="toc__subitem">
+                  <a class="toc__sublink" href="#intro/capas" data-route="intro/capas">
+                    10 capas gráficas
+                  </a>
+                </li>
+                <li class="toc__subitem">
+                  <a class="toc__sublink" href="#intro/lentes" data-route="intro/lentes">
+                    4 lentes de análisis
+                  </a>
+                </li>
+              </ul>
+            </li>
+
+            <li class="toc__item">
+              <a class="toc__link" href="#comparaciones" data-route="comparaciones-matriz">
+                Patrones éticos vs Dark Patterns
+              </a>
+            </li>
+
+            <li class="toc__item">
+              <details class="toc-accordion" id="toc-all-patterns">
+                <summary class="toc-accordion__summary">
+                  <span>Todos los patrones</span>
+                </summary>
+                <ul class="toc__sublist toc__sublist--families" aria-label="Familias de patrones">
+                  <li class="toc__subitem">
+                    <details class="toc-accordion toc-accordion--nested" data-family-accordion="dp">
+                      <summary class="toc-accordion__summary toc-accordion__summary--nested">
+                        <span>Dark patterns</span>
+                      </summary>
+                      <ul class="toc__pattern-list" data-pattern-list="dp"></ul>
+                    </details>
+                  </li>
+                  <li class="toc__subitem">
+                    <details class="toc-accordion toc-accordion--nested" data-family-accordion="bp">
+                      <summary class="toc-accordion__summary toc-accordion__summary--nested">
+                        <span>Bright patterns</span>
+                      </summary>
+                      <ul class="toc__pattern-list" data-pattern-list="bp"></ul>
+                    </details>
+                  </li>
+                  <li class="toc__subitem">
+                    <details class="toc-accordion toc-accordion--nested" data-family-accordion="fp">
+                      <summary class="toc-accordion__summary toc-accordion__summary--nested">
+                        <span>Fair patterns</span>
+                      </summary>
+                      <ul class="toc__pattern-list" data-pattern-list="fp"></ul>
+                    </details>
+                  </li>
+                  <li class="toc__subitem">
+                    <details class="toc-accordion toc-accordion--nested" data-family-accordion="calm">
+                      <summary class="toc-accordion__summary toc-accordion__summary--nested">
+                        <span>Calm patterns</span>
+                      </summary>
+                      <ul class="toc__pattern-list" data-pattern-list="calm"></ul>
+                    </details>
+                  </li>
+                  <li class="toc__subitem">
+                    <details class="toc-accordion toc-accordion--nested" data-family-accordion="consentful">
+                      <summary class="toc-accordion__summary toc-accordion__summary--nested">
+                        <span>Consentful patterns</span>
+                      </summary>
+                      <ul class="toc__pattern-list" data-pattern-list="consentful"></ul>
+                    </details>
+                  </li>
+                </ul>
+              </details>
+            </li>
+
+            <li class="toc__item">
+              <a class="toc__link" href="#aportes" data-route="aportes">Aportes</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__legend" aria-label="Leyenda de familias">
+          <div class="legend-item">
+            <span class="legend-swatch legend-swatch--dark" aria-hidden="true"></span>
+            <span>Dark Patterns</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-swatch legend-swatch--light" aria-hidden="true"></span>
+            <span>Patrones éticos</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área de contenido dinámico -->
+    <main class="main-content" id="main-content" tabindex="-1">
+      <div class="view-container" id="app-view" aria-live="polite"></div>
+
+      <footer class="site-footer">
+        <div class="site-footer__inner">
+          <p class="site-footer__text">
+            Manual anti-darkpatterns — Arquitectura editorial modular para 63 patrones de diseño.
+          </p>
+          <a class="site-footer__link" href="#aportes">Ver fuentes y aportes</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Lightbox para ampliar imágenes reales de interfaces y recortes -->
+  <dialog class="lightbox" id="image-lightbox" aria-label="Vista ampliada de la imagen">
+    <div class="lightbox__content">
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Cerrar vista ampliada">
+        ✕
+      </button>
+      <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=13"></script>
+</body>
+</html>
